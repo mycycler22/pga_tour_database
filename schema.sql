@@ -311,6 +311,10 @@ ADD CONSTRAINT fk_tournament_id
 FOREIGN KEY(tournament_id)
 REFERENCES courses(tournament_id);
 
+UPDATE course_stats
+SET course_id = 49909 ## consistency
+WHERE course_name = "PGA National - Champion Course";
+
 UPDATE course_stats cs
 INNER JOIN courses c
 	ON cs.course_id = c.course_id
@@ -319,7 +323,7 @@ SET
 
 SELECT *
 FROM course_stats
-WHERE course_name = "TPC Southwind";
+WHERE course_name = "PGA National - Champion Course";
 
 
 
