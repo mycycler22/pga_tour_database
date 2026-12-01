@@ -34,8 +34,6 @@ LINES TERMINATED BY '\n'
 IGNORE 1 LINES
 (PLAYER_ID, PLAYER);
 
-SELECT *
-FROM PLAYERS;
 
 CREATE TABLE courses (
 	course_id INT 				NOT NULL PRIMARY KEY,
@@ -48,7 +46,6 @@ CREATE TABLE courses (
 		FOREIGN KEY (tournament_id) REFERENCES tournaments (tournament_id)
 );
 
-SHOW VARIABLES LIKE 'secure_file_priv';
 
 LOAD DATA LOCAL INFILE '/courses.csv'
 INTO TABLE courses
@@ -58,8 +55,6 @@ LINES TERMINATED BY '\n'
 IGNORE 1 LINES
 (course_id, course_name, city, state_province, country, tournament_id);
 
-SELECT *
-FROM courses;
 
 CREATE TABLE ball_speed_2026 (
 	PLAYER_ID INT		NOT NULL PRIMARY KEY,
