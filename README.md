@@ -1,7 +1,7 @@
 ## PGA Tour Database
 
-**Course** - CSC 542: Database Design and Security
-**Project Members** - Michael Kullman/Mark Yan
+**Course:** - CSC 542: Database Design and Security
+**Project Members:** - Michael Kullman/Mark Yan
 
 ## Project Overview
 
