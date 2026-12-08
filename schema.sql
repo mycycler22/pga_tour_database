@@ -170,10 +170,6 @@ SELECT * FROM driving_stats_2025
 UNION ALL
 SELECT * FROM driving_stats_2024;
 
-SELECT *
-FROM driving_stats
-WHERE PLAYER = "Justin Rose";
-
 CREATE TABLE approach_stats_2026 AS
 SELECT s.PLAYER_ID, s.PLAYER, s.season, s.avg_strokes_gained_approach, s.total_strokes_gained_approach, g.gir_percentage, 
 		g.greens_hit, g.gir_relative_to_par, i.under_100_avg_dist_to_pin, i.under_100_relative_to_par, i.under_100_shots,
@@ -238,11 +234,6 @@ UNION ALL
 SELECT * FROM approach_stats_2024;
 
 
-SELECT *
-FROM approach_stats
-WHERE PLAYER = "Jordan Spieth";
-
-
 ## Putting Stats
 
 CREATE TABLE putting_stats_2026 AS
@@ -291,11 +282,6 @@ SELECT * FROM putting_stats_2025
 UNION ALL
 SELECT * FROM putting_stats_2024;
 
-
-SELECT *
-FROM putting_stats
-WHERE PLAYER = "Jacob Bridgeman";
-
 ## Course Stats
 
 CREATE TABLE course_stats AS
@@ -320,35 +306,6 @@ INNER JOIN courses c
 	ON cs.course_id = c.course_id
 SET
 	cs.tournament_id = c.tournament_id;
-
-SELECT *
-FROM course_stats
-WHERE course_name = "PGA National - Champion Course";
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    
-    
-
-
-
-
-
 
 
 
