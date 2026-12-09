@@ -1,13 +1,13 @@
 USE pga_tour_database;
 
-## Driving Distance/Accuracy in 2026 season
+## Driving Distance/Accuracy in 2026 season (Query 1)
 
 SELECT PLAYER_ID, PLAYER, season, average_distance, fairway_percentage
 FROM driving_stats
 WHERE season = 2026
 ORDER BY average_distance DESC;
 
-## Scoring Progression
+## Scoring Progression (Query 2)
 
 SELECT 
 	PLAYER_ID, 
@@ -24,7 +24,7 @@ HAVING
 ORDER BY score_diff
 LIMIT 10;
 
-## Strokes Gained Approach/Putting Plateau
+## Strokes Gained Approach/Putting Plateau (Query 3)
 
 SELECT 
 	a.PLAYER_ID, 
@@ -41,7 +41,7 @@ WHERE a.season = 2026
     AND p.avg_strokes_gained_putting < 0
 ORDER BY performance_gap DESC;
 
-## Total Earnings/Wins
+## Total Earnings/Wins (Query 4)
 
 SELECT
 	PLAYER_ID,
@@ -60,7 +60,7 @@ GROUP BY PLAYER_ID, PLAYER
 ORDER BY combined_earnings DESC
 LIMIT 10;
     
-## Country with the Most Difficult Courses in 2026 PGA Tour Season
+## Country with the Most Difficult Courses in 2026 PGA Tour Season (Query 5)
 
 SELECT c.country,
 		COUNT(c.course_id) AS number_of_courses,
@@ -73,6 +73,8 @@ INNER JOIN course_stats s
 GROUP BY c.country, s.season
 HAVING s.season = 2026
 ORDER BY average_score_relative_to_par DESC;
+
+## Courses With Highest Chances for Double Bogey or Worse (Query 6)
 
 SELECT 
 	c.course_id,
@@ -91,7 +93,7 @@ INNER JOIN course_stats s
 WHERE s.season = 2026
 ORDER BY double_bogey_percentage DESC;
 
-## Tournament Winners v. Non-Tournament Winners 2026
+## Tournament Winners v. Non-Tournament Winners 2026 (Query 7)
 
 SELECT 'Tournament Winner' AS player_category,
 		COUNT(PLAYER_ID) AS number_of_players,
