@@ -5,7 +5,19 @@ USE pga_tour_database;
 SELECT PLAYER_ID, PLAYER, season, average_distance, fairway_percentage
 FROM driving_stats
 WHERE season = 2026
+AND average_distance > (
+	SELECT AVG(average_distance)
+    FROM driving_stats
+    WHERE season = 2026)
+AND fairway_percentage > (
+	SELECT AVG(fairway_percentage)
+    FROM driving_stats
+    WHERE season = 2026)
 ORDER BY average_distance DESC;
+
+
+
+
 
 ## Scoring Progression (Query 2)
 
