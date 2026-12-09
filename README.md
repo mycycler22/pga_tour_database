@@ -32,5 +32,10 @@ A SQL database that houses PGA Tour statistics without the user having to downlo
 
 `putting_stats` - Houses stats related to a player's putting performance. Stats include strokes gained putting, average putts per hole, birdie conversion percentage, and three putt avoidance percentage.
 
+## Diagrams
+
+
+
+
 
 
