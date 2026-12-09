@@ -39,6 +39,8 @@ UNION ALL
 SELECT *
 FROM scrambling_stats_2024;
 
+DROP TABLE IF EXISTS scrambling_stats_2026, scrambling_stats_2025, scrambling_stats_2024;
+
 ## Results Table
 
 CREATE TABLE results_2026 AS
@@ -108,7 +110,9 @@ INNER JOIN holes_played_season h
     AND r.season = h.season
 SET
 	r.total_holes_played = h.total_holes_played;
-    
+
+DROP TABLE IF EXISTS results_2026, results_2025, results_2024;
+
 ## Driving Stats
 
 CREATE TABLE driving_stats_2026 AS
@@ -169,6 +173,10 @@ UNION ALL
 SELECT * FROM driving_stats_2025
 UNION ALL
 SELECT * FROM driving_stats_2024;
+
+DROP TABLE IF EXISTS driving_stats_2026, driving_stats_2025, driving_stats_2024;
+
+## Approach Stats
 
 CREATE TABLE approach_stats_2026 AS
 SELECT s.PLAYER_ID, s.PLAYER, s.season, s.avg_strokes_gained_approach, s.total_strokes_gained_approach, g.gir_percentage, 
@@ -233,6 +241,7 @@ SELECT * FROM approach_stats_2025
 UNION ALL
 SELECT * FROM approach_stats_2024;
 
+DROP TABLE IF EXISTS approach_stats_2026, approach_stats_2025, approach_stats_2024;
 
 ## Putting Stats
 
@@ -282,6 +291,8 @@ SELECT * FROM putting_stats_2025
 UNION ALL
 SELECT * FROM putting_stats_2024;
 
+DROP TABLE IF EXISTS putting_stats_2026, putting_stats_2025, putting_stats_2024;
+
 ## Course Stats
 
 CREATE TABLE course_stats AS
@@ -307,7 +318,7 @@ INNER JOIN courses c
 SET
 	cs.tournament_id = c.tournament_id;
 
-
+DROP TABLE IF EXISTS course_stats_2026, course_stats_2025, course_stats_2024;
 
 
 
