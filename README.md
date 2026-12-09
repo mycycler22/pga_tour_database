@@ -38,7 +38,7 @@ A SQL database that houses PGA Tour statistics without the user having to downlo
 
 ![Courses Schema](schema_images/courses_schema.png)
 
-## Players Schema
+#### Players Schema
 
 ![Players Schema](schema_images/players_schema.png)
 
