@@ -88,6 +88,7 @@ ORDER BY average_score_relative_to_par DESC;
 SELECT 
 	c.course_id,
     c.course_name,
+    t.tournament_name,
     s.total_yardage,
     s.double_bogeys + s.double_bogey_plus
     AS total_double_or_worse,
@@ -99,6 +100,8 @@ SELECT
 FROM courses c
 INNER JOIN course_stats s
 	ON c.course_id = s.course_id
+INNER JOIN tournaments t
+	ON s.tournament_id = t.tournament_id
 WHERE s.season = 2026
 ORDER BY double_bogey_percentage DESC;
 
