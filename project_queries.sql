@@ -16,9 +16,6 @@ AND fairway_percentage > (
 ORDER BY average_distance DESC;
 
 
-
-
-
 ## Scoring Progression (Query 2)
 
 SELECT 
